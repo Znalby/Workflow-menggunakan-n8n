@@ -1,0 +1,114 @@
+{
+  "name": "Worrkflow Pembuatan Agen AI Chatbot Web",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hi there! 👋\nMy name is Zen. How can I assist you today?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2aba74a7-168e-41ce-ad8b-918508430696",
+      "name": "When chat message received",
+      "webhookId": "3ecaf0e8-7a00-4c10-9877-cad48ab20040"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Chatbot AI Sekolah Zen merupakan sistem layanan informasi yang dirancang untuk membantu orang tua, calon siswa, maupun masyarakat dalam memperoleh informasi seputar sekolah secara cepat dan mudah. Chatbot ini menyediakan informasi pendaftaran tahun ajaran baru yang dibuka mulai tanggal 1 Januari hingga 30 Juni, di mana proses pendaftaran dapat dilakukan secara online maupun langsung di sekolah dengan mengisi formulir serta melengkapi persyaratan seperti fotokopi akta kelahiran, kartu keluarga, rapor terakhir, dan pas foto terbaru. Setelah berkas dinyatakan lengkap, calon siswa akan mengikuti tahap seleksi berupa tes akademik dan wawancara. Adapun syarat pendaftaran meliputi data yang valid, kondisi sehat jasmani dan rohani, serta kesediaan mematuhi peraturan sekolah. Calon siswa yang dinyatakan lolos wajib melakukan daftar ulang sesuai jadwal yang ditentukan, dan jika tidak melakukannya maka dianggap mengundurkan diri. Dari segi keuangan, biaya pendaftaran sebesar Rp150.000, uang pangkal Rp3.000.000, SPP bulanan Rp500.000, serta biaya perlengkapan sekolah sekitar Rp1.000.000, dengan opsi pembayaran melalui transfer atau langsung ke sekolah serta tersedia sistem cicilan. Selain informasi pendaftaran, chatbot juga menyediakan informasi kegiatan sekolah, di mana jadwal pembelajaran berlangsung setiap Senin hingga Jumat pukul 07.00–14.00 WIB, diawali dengan doa dan absensi. Hari Senin dimulai dengan upacara bendera, diikuti pelajaran seperti Matematika, Bahasa Indonesia, dan IPA, sedangkan Selasa hingga Kamis diisi dengan mata pelajaran utama seperti Matematika, Bahasa Inggris, IPA, serta pelajaran tambahan seperti IPS, Seni Budaya, dan Pendidikan Jasmani. Hari Jumat memiliki jadwal lebih singkat hingga pukul 11.30 dengan kegiatan keagamaan dan pembinaan karakter. Selain itu, terdapat kegiatan ekstrakurikuler yang dilaksanakan pukul 14.30–16.00 WIB, meliputi futsal pada hari Senin, basket pada Selasa, pramuka pada Rabu, seni musik dan tari pada Kamis, serta klub akademik seperti English Club dan Karya Ilmiah Remaja pada Jumat. Dengan adanya chatbot ini, seluruh informasi penting sekolah dapat diakses dengan lebih efisien, praktis, dan responsif kapan saja."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "5b1fbb7e-55a1-423c-a300-70de7a7512da",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        240,
+        224
+      ],
+      "id": "0c2a0a0a-7a6f-4e69-8469-0e267feccba8",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5tvJcLFUzHYTF69v",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        368,
+        224
+      ],
+      "id": "cabd8926-d3a8-427f-adbd-8677e69ff27d",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f947a404-b92d-4a10-9fe2-58d7e69a71d3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4571d1f27bf3be9810c7290bd4f0da8a6c257545c6aa0dc8c075bcef4cac33da"
+  },
+  "id": "iolIbOGOQMRgGU04",
+  "tags": []
+}
